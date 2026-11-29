@@ -30,7 +30,7 @@ func (m *mockImportClient) ResolveMappings(
 	var ms []*commonv1.UnresolvedMapping
 	for range 3 {
 		m := &commonv1.UnresolvedMapping{}
-		m.SetSourceValue("drv")
+		//nolint:staticcheck // MappingType is retained during migration.
 		m.SetMappingType("driver")
 		tm := &commonv1.TeamDriversMissing{}
 		tm.SetSourceTeamName("T1")
@@ -63,12 +63,12 @@ func TestResolveCommand_Success(t *testing.T) {
 	if !strings.Contains(out, "unresolved_mappings=3") {
 		t.Errorf("expected output to contain unresolved_mappings=3, got: %s", out)
 	}
-	if !strings.Contains(out, "SOURCE") || !strings.Contains(out, "TYPE") ||
+	if !strings.Contains(out, "TYPE") ||
 		!strings.Contains(out, "ENTRY ID") || !strings.Contains(out, "RESULT IDX") ||
 		!strings.Contains(out, "ERROR") {
 		t.Errorf("expected table headers, got: %s", out)
 	}
-	if !strings.Contains(out, `"drv"`) || !strings.Contains(out, "driver") {
+	if !strings.Contains(out, "driver") {
 		t.Errorf("expected output to contain mapping context, got: %s", out)
 	}
 	if !strings.Contains(out, `Team drivers missing: "T1"`) {

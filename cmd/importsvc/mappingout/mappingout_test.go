@@ -12,7 +12,7 @@ func TestWriteResultColumns(t *testing.T) {
 	t.Parallel()
 
 	withIDs := &commonv1.UnresolvedMapping{}
-	withIDs.SetSourceValue("with-ids")
+	//nolint:staticcheck // MappingType is retained during migration.
 	withIDs.SetMappingType("driver")
 	withIDs.SetSimulationId(1)
 	withIDs.SetEventId(2)
@@ -21,7 +21,7 @@ func TestWriteResultColumns(t *testing.T) {
 	withIDs.SetResultIndex(4)
 
 	withoutIDs := &commonv1.UnresolvedMapping{}
-	withoutIDs.SetSourceValue("without-ids")
+	//nolint:staticcheck // MappingType is retained during migration.
 	withoutIDs.SetMappingType("team")
 
 	var out bytes.Buffer
@@ -48,29 +48,29 @@ func TestWriteResultColumns(t *testing.T) {
 		t.Fatalf("could not locate result columns in header: %q", header)
 	}
 
-	row := func(source string) string {
+	row := func(mappingType string) string {
 		for _, line := range lines[1:] {
-			if strings.Contains(line, `"`+source+`"`) {
+			if strings.HasPrefix(strings.TrimSpace(line), mappingType+" ") {
 				return line
 			}
 		}
-		t.Fatalf("no output row for source %q:\n%s", source, output)
+		t.Fatalf("no output row for type %q:\n%s", mappingType, output)
 		return ""
 	}
 	value := func(line string, start, end int) string {
 		return strings.TrimSpace(line[start:end])
 	}
 
-	if got := value(row("with-ids"), entryStart, resultStart); got != "17" {
+	if got := value(row("driver"), entryStart, resultStart); got != "17" {
 		t.Errorf("Entry ID = %q, want 17", got)
 	}
-	if got := value(row("with-ids"), resultStart, errorStart); got != "4" {
+	if got := value(row("driver"), resultStart, errorStart); got != "4" {
 		t.Errorf("Result Idx = %q, want 4", got)
 	}
-	if got := value(row("without-ids"), entryStart, resultStart); got != "" {
+	if got := value(row("team"), entryStart, resultStart); got != "" {
 		t.Errorf("missing Entry ID column = %q, want blank", got)
 	}
-	if got := value(row("without-ids"), resultStart, errorStart); got != "" {
+	if got := value(row("team"), resultStart, errorStart); got != "" {
 		t.Errorf("missing Result Idx column = %q, want blank", got)
 	}
 }

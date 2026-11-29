@@ -17,7 +17,7 @@ func Write(out io.Writer, mappings []*commonv1.UnresolvedMapping) error {
 	}
 
 	w := tabwriter.NewWriter(out, 0, 0, 2, ' ', 0)
-	if _, err := fmt.Fprintln(w, "SOURCE\tTYPE\tENTRY ID\tRESULT IDX\tERROR"); err != nil {
+	if _, err := fmt.Fprintln(w, "TYPE\tENTRY ID\tRESULT IDX\tERROR"); err != nil {
 		return fmt.Errorf("write unresolved mapping header: %w", err)
 	}
 
@@ -31,8 +31,9 @@ func Write(out io.Writer, mappings []*commonv1.UnresolvedMapping) error {
 		}
 
 		if _, err := fmt.Fprintf(w,
-			"%q\t%s\t%s\t%s\t%s\n",
-			m.GetSourceValue(), m.GetMappingType(), entryID, resultIdx, Reason(m),
+			"%s\t%s\t%s\t%s\n",
+			//nolint:staticcheck // MappingType is retained during migration.
+			m.GetMappingType(), entryID, resultIdx, Reason(m),
 		); err != nil {
 			return fmt.Errorf("write unresolved mapping output: %w", err)
 		}

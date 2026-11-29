@@ -94,7 +94,7 @@ func TestPreviewCommand_WithRows(t *testing.T) {
 	row.SetCompletedLaps(50)
 
 	unresolved := &commonv1.UnresolvedMapping{}
-	unresolved.SetSourceValue("driver_abc")
+	//nolint:staticcheck // MappingType is retained during migration.
 	unresolved.SetMappingType("driver")
 
 	runner := &previewCommand{
@@ -125,8 +125,8 @@ func TestPreviewCommand_WithRows(t *testing.T) {
 	if !strings.Contains(out, "driver_id=3") {
 		t.Errorf("expected output to contain driver_id=3, got: %s", out)
 	}
-	if !strings.Contains(out, `"driver_abc"`) {
-		t.Errorf("expected output to contain mapping context, got: %s", out)
+	if !strings.Contains(out, "driver") {
+		t.Errorf("expected output to contain mapping type, got: %s", out)
 	}
 }
 
