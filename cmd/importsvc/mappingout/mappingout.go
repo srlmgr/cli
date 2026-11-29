@@ -51,7 +51,7 @@ func source(e *commonv1.SourceEntity) string {
 
 // Reason returns a human readable description of the mapping failure cause.
 //
-//nolint:gocyclo // one branch per reason
+
 func Reason(m *commonv1.UnresolvedMapping) string {
 	switch {
 	case m.HasSourceEntityNotFound():

@@ -8,6 +8,7 @@ import (
 	commonv1 "buf.build/gen/go/srlmgr/api/protocolbuffers/go/backend/common/v1"
 )
 
+//nolint:funlen // test code
 func TestWriteResultColumns(t *testing.T) {
 	t.Parallel()
 
