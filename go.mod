@@ -3,8 +3,8 @@ module github.com/srlmgr/cli
 go 1.27
 
 require (
-	buf.build/gen/go/srlmgr/api/connectrpc/go/v2 v2.0.2-20261117070631-7a098f389c8e.1
-	buf.build/gen/go/srlmgr/api/protocolbuffers/go v1.36.12-20261117070631-7a098f389c8e.2
+	buf.build/gen/go/srlmgr/api/connectrpc/go/v2 v2.0.2-20261206095448-ce48f9ff4b53.1
+	buf.build/gen/go/srlmgr/api/protocolbuffers/go v1.36.12-20261206095448-ce48f9ff4b53.2
 	connectrpc.com/connect/v2 v2.0.2
 	github.com/samber/lo v1.53.0
 	github.com/spf13/cobra v1.10.2

@@ -118,7 +118,7 @@ func (c *querySummaryCommand) run(ctx context.Context) error {
 	}
 }
 
-//nolint:whitespace // editor/linter issue
+//nolint:whitespace,lll // editor/linter issue
 func (c *querySummaryCommand) outputTable(
 	resp *queryv1.GetSummaryResponse,
 	lookup map[uint32]string,
@@ -126,18 +126,19 @@ func (c *querySummaryCommand) outputTable(
 	w := tabwriter.NewWriter(c.out, 0, 0, 2, ' ', 0)
 	fmt.Fprintln(
 		w,
-		"ID\tNAME\tPOS POINTS\tBONUS\tSTEWARD_PENALTY\tRACE_PENALTY\tPENALTIES\tTOTAL POINTS",
+		"ID\tNAME\tPOS\tPOINTS\tBONUS\tSTEWARD_PENALTY\tRACE_PENALTY\tPENALTIES\tTOTAL POINTS",
 	)
-	for _, s := range resp.GetSummaries() {
+	for i, s := range resp.GetSummaries() {
 		pointLookup := lo.SliceToMap(s.GetPointDetails(),
 			func(item *commonv1.PointDetail) (commonv1.PointPolicyClass, int32) {
 				return item.GetType(), item.GetPoints()
 			})
 		name, _ := lo.Coalesce(lookup[s.GetReferenceId()],
 			strconv.Itoa(int(s.GetReferenceId())))
-		fmt.Fprintf(w, "%d\t%s\t%d\t%d\t%d\t%d\t%d\t%d\n",
+		fmt.Fprintf(w, "%d\t%s\t%d\t%d\t%d\t%d\t%d\t%d\t%d\n",
 			s.GetReferenceId(),
 			name,
+			(i + 1),
 			s.GetPoints(),
 			s.GetBonusPoints(),
 			pointLookup[commonv1.PointPolicyClass_POINT_POLICY_CLASS_STEWARD_PENALTY],
