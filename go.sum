@@ -2,10 +2,14 @@ buf.build/gen/go/srlmgr/api/connectrpc/go/v2 v2.0.2-20261117070631-7a098f389c8e.
 buf.build/gen/go/srlmgr/api/connectrpc/go/v2 v2.0.2-20261117070631-7a098f389c8e.1/go.mod h1:y6hfmvtKn98bt3WmkLKNmJh/1fguLgpWDBEaXo7xejI=
 buf.build/gen/go/srlmgr/api/connectrpc/go/v2 v2.0.2-20261206095448-ce48f9ff4b53.1 h1:kXEnTBgH3EfzS6ZBnLWjl8nEaHY8VxJOGvurtUGbYfg=
 buf.build/gen/go/srlmgr/api/connectrpc/go/v2 v2.0.2-20261206095448-ce48f9ff4b53.1/go.mod h1:y5FFm2BtJVQUa2u7VziCEVafwfvtYeVslzWaA7Gkmk0=
+buf.build/gen/go/srlmgr/api/connectrpc/go/v2 v2.0.2-20261208194305-b827e3d92d2e.1 h1:G1KmMDwOlA2QCy1BrpZkNJ1L7wSkNfo42qE0dp8y+aE=
+buf.build/gen/go/srlmgr/api/connectrpc/go/v2 v2.0.2-20261208194305-b827e3d92d2e.1/go.mod h1:nudSQqhUnzbHWGL/i5dMPXacrwtJVfvhwOqSIPiLJFE=
 buf.build/gen/go/srlmgr/api/protocolbuffers/go v1.36.12-20261117070631-7a098f389c8e.2 h1:RPBdyMUTvMfzO4EDOdRSXSvhAgtabQ/HHMpNie32zrg=
 buf.build/gen/go/srlmgr/api/protocolbuffers/go v1.36.12-20261117070631-7a098f389c8e.2/go.mod h1:I2Nrzxwj50dqRKYa2pgz9nCoEj55+j8w8/SJgl+7PUE=
 buf.build/gen/go/srlmgr/api/protocolbuffers/go v1.36.12-20261206095448-ce48f9ff4b53.2 h1:OXfuKKdDHW2Qej8dmxeBPikvvhdiQH6VCyMLw/Pll8U=
 buf.build/gen/go/srlmgr/api/protocolbuffers/go v1.36.12-20261206095448-ce48f9ff4b53.2/go.mod h1:I2Nrzxwj50dqRKYa2pgz9nCoEj55+j8w8/SJgl+7PUE=
+buf.build/gen/go/srlmgr/api/protocolbuffers/go v1.36.12-20261208194305-b827e3d92d2e.2 h1:OJrPC7t3g+AZPfFHYP8X5o9kOupnHhO2ZFV+KpvDxZY=
+buf.build/gen/go/srlmgr/api/protocolbuffers/go v1.36.12-20261208194305-b827e3d92d2e.2/go.mod h1:I2Nrzxwj50dqRKYa2pgz9nCoEj55+j8w8/SJgl+7PUE=
 connectrpc.com/connect/v2 v2.0.2 h1:PoPDmOlhc46elsuCdKCKTxjNBb3HJlKF+s/sP2oucPw=
 connectrpc.com/connect/v2 v2.0.2/go.mod h1:N32OLrstcPUzkykFynnefFro3+xzSdOrZlK2jHmS/xo=
 github.com/benbjohnson/clock v1.1.0/go.mod h1:J11/hYXuz8f4ySSvYwY0FKfm+ezbsZBKZxNJlLklBHA=
