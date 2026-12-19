@@ -3,9 +3,9 @@ module github.com/srlmgr/cli
 go 1.27
 
 require (
-	buf.build/gen/go/srlmgr/api/connectrpc/go/v2 v2.0.2-20261208194305-b827e3d92d2e.1
-	buf.build/gen/go/srlmgr/api/protocolbuffers/go v1.36.12-20261208194305-b827e3d92d2e.2
-	connectrpc.com/connect/v2 v2.1.0
+	buf.build/gen/go/srlmgr/api/connectrpc/go/v2 v2.2.0-20261213161209-5743ce6310ff.1
+	buf.build/gen/go/srlmgr/api/protocolbuffers/go v1.36.12-20261213161209-5743ce6310ff.2
+	connectrpc.com/connect/v2 v2.2.0
 	github.com/samber/lo v1.53.0
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/pflag v1.1.0
@@ -25,7 +25,7 @@ require (
 	go.opentelemetry.io/otel/sdk/log v1.48.0
 	go.opentelemetry.io/otel/sdk/metric v1.48.0
 	go.uber.org/zap v1.28.0
-	google.golang.org/grpc v1.85.1
+	google.golang.org/grpc v1.86.0
 	google.golang.org/protobuf v1.36.12
 	gopkg.in/yaml.v3 v3.0.1
 	moul.io/zapfilter v1.7.0
@@ -34,6 +34,7 @@ require (
 require (
 	github.com/cenkalti/backoff/v7 v7.0.3 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
+	github.com/coder/websocket v1.8.15 // indirect
 	github.com/fsnotify/fsnotify v1.9.0 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect
